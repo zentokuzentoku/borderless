@@ -41,3 +41,4 @@ i built it on qt, forgot which version. you can try to use qt creator and may go
 ## can i have a screenshot?
 
 no
+
