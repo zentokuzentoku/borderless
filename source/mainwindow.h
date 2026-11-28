@@ -2,6 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QVideoFrame>
+
+class QMediaPlayer;
+class QVideoSink;
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -25,6 +29,7 @@ private slots:
 	void ChangeInterpolation();
 	void AlwaysOnTop();
 	void QuitApp();
+	void VideoFrameChanged(const QVideoFrame& frame);
 
 protected:
 	void mousePressEvent(QMouseEvent* event);
@@ -38,6 +43,7 @@ protected:
 	void saveSettings();
 	void interpolateimg();
 	void scaleimg();
+	void stopVideo();
 
 	QMenu* contextmenu;
 	QAction* openfile;
@@ -62,11 +68,16 @@ protected:
 	bool initial      = true;
 	bool stock        = false;
 	bool animated     = false;
+	bool video        = false;
+	bool videopending = false;
+	QMediaPlayer* player = nullptr;
+	QVideoSink*   sink   = nullptr;
 	QPixmap img;
 	QPoint presspos;
 	QPoint pressposglobal;
 	QString formats;
 	QString movieformats;
+	QString videoformats;
 	QString dialogpath;
 
 private:
