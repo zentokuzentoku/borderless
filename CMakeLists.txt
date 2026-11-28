@@ -12,7 +12,7 @@ set_property(DIRECTORY APPEND PROPERTY COMPILE_DEFINITIONS
 
 set(app_icon_resource_windows "dist/icon.rc")
 set(app_icon_macos "dist/icon.icns")
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia)
 qt_standard_project_setup()
 set_source_files_properties(${app_icon_macos} PROPERTIES
 	MACOSX_PACKAGE_LOCATION "Resources")
@@ -28,7 +28,7 @@ qt_add_resources(borderless imageresources
 	PREFIX "/"
 	FILES "source/init.png" "dist/icon.png"
 )
-target_link_libraries(borderless PRIVATE Qt6::Widgets)
+target_link_libraries(borderless PRIVATE Qt6::Widgets Qt6::Multimedia)
 set_target_properties(borderless PROPERTIES
 	WIN32_EXECUTABLE ON
 	MACOSX_BUNDLE ON
