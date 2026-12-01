@@ -269,6 +269,7 @@ void MainWindow::VideoFrameChanged(const QVideoFrame& frame) {
 
 void MainWindow::scaleimg() {
 	scale = stock?.25:1;
+	if(!stock && zoomwidth > 0) scale = zoomwidth/width; // keep the width the user picked by scrolling
 
 	QPoint center;
 	QRect screen;
@@ -321,6 +322,7 @@ void MainWindow::wheelEvent(QWheelEvent* event) {
 	int scaledheight = qRound(height*scale);
 	int x = event->globalPosition().x()-scaledwidth *anchor.x();
 	int y = event->globalPosition().y()-scaledheight*anchor.y();
+	if(!stock) zoomwidth = width*scale;
 	interpolateimg();
 	ui->canvas->setGeometry(0,0,scaledwidth,scaledheight);
 	for(int i = 0; i < 2; ++i)
