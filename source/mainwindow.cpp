@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include <QMovie>
+#include <algorithm>
 #include <QMediaPlayer>
 #include <QVideoSink>
 #include <QImageReader>
@@ -13,6 +14,30 @@
 #include <QDesktopServices>
 #include <QScreen>
 #include <QMouseEvent>
+
+// Natural, case-insensitive "less than" like File Explorer's Name sort: digit runs are compared by value
+static bool naturalLess(const QString& a,const QString& b) {
+	int i = 0, j = 0;
+	while(i < a.length() && j < b.length()) {
+		if(a[i].isDigit() && b[j].isDigit()) {
+			int si = i, sj = j;
+			while(i < a.length() && a[i].isDigit()) i++;
+			while(j < b.length() && b[j].isDigit()) j++;
+			QStringView da = QStringView(a).mid(si,i-si), db = QStringView(b).mid(sj,j-sj);
+			while(da.length() > 1 && da[0] == '0') da = da.mid(1);
+			while(db.length() > 1 && db[0] == '0') db = db.mid(1);
+			if(da.length() != db.length()) return da.length() < db.length();
+			int c = da.compare(db);
+			if(c != 0) return c < 0;
+		} else {
+			QChar ca = a[i].toLower(), cb = b[j].toLower();
+			if(ca != cb) return ca < cb;
+			i++; j++;
+		}
+	}
+	if((a.length()-i) != (b.length()-j)) return (a.length()-i) < (b.length()-j);
+	return a.compare(b,Qt::CaseInsensitive) < 0;
+}
 
 MainWindow::MainWindow(QWidget *parent, QString path) : QMainWindow(parent), ui(new Ui::MainWindow) {
 	QCoreApplication::setOrganizationName("unplugred");
@@ -142,7 +167,9 @@ bool MainWindow::LoadImage(QString path) {
 	currentpath = path;
 	QDir dir = QFileInfo(path).dir();
 	if(!dir.exists()) return false;
-	QStringList files = dir.entryList();
+	// Sort like File Explorer's "Name" sort: case-insensitive, with numbers compared by value (img2 before img10)
+	QStringList files = dir.entryList(QDir::Files|QDir::NoDotAndDotDot,QDir::NoSort);
+	std::sort(files.begin(),files.end(),naturalLess);
 	bool found = false;
 	bool seekinglast = false;
 	if(!stock) {
