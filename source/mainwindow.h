@@ -57,6 +57,7 @@ protected:
 	QAction* quit;
 
 	float scale;
+	float zoomwidth = 0; // on-screen width the user last chose by scrolling (0 = none); reused for the next images
 	int width;
 	int height;
 	QString currentpath = "";
