@@ -51,8 +51,8 @@ MainWindow::MainWindow(QWidget *parent, QString path) : QMainWindow(parent), ui(
 	QShortcut *copyshortcut  = new QShortcut(QKeySequence::Copy ,this);
 	QShortcut *pasteshortcut = new QShortcut(QKeySequence::Paste,this);
 	QShortcut *escshortcut   = new QShortcut(Qt::Key_Escape     ,this);
-	connect(leftshortcut ,SIGNAL(activated()),this,SLOT(NextFile()));
-	connect(rightshortcut,SIGNAL(activated()),this,SLOT(PrevFile()));
+	connect(leftshortcut ,SIGNAL(activated()),this,SLOT(PrevFile()));
+	connect(rightshortcut,SIGNAL(activated()),this,SLOT(NextFile()));
 	connect(copyshortcut ,SIGNAL(activated()),this,SLOT(CopyFile()));
 	connect(pasteshortcut,SIGNAL(activated()),this,SLOT(PasteFile()));
 	connect(escshortcut  ,SIGNAL(activated()),this,SLOT(QuitApp()));
@@ -66,8 +66,8 @@ MainWindow::MainWindow(QWidget *parent, QString path) : QMainWindow(parent), ui(
 	nearestneighbor = new QAction(tr("Nearest neighbor"),this);
 	alwaysontop     = new QAction(tr("Always on top"   ),this);
 	quit            = new QAction(tr("Quit"            ),this);
-	nextfile ->setShortcut(Qt::Key_Left       );
-	prevfile ->setShortcut(Qt::Key_Right      );
+	nextfile ->setShortcut(Qt::Key_Right      );
+	prevfile ->setShortcut(Qt::Key_Left       );
 	copyfile ->setShortcut(QKeySequence::Copy );
 	pastefile->setShortcut(QKeySequence::Paste);
 	quit     ->setShortcut(Qt::Key_Escape     );
