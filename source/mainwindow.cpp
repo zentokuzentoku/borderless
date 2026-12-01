@@ -315,9 +315,14 @@ void MainWindow::wheelEvent(QWheelEvent* event) {
 	QPointF anchor = QPointF(
 		(event->globalPosition().x()-geometry().left())/(width *scale),
 		(event->globalPosition().y()-geometry().top ())/(height*scale));
+	float oldscale = scale;
 	scale += (event->angleDelta().y()*.2)/width;
 	if(width *scale < 32) scale = 32.0f/width ;
 	if(height*scale < 32) scale = 32.0f/height;
+	if(scale == oldscale) { // horizontal scrolling or already at the size limit: leave the image where it is
+		event->accept();
+		return;
+	}
 	int scaledwidth  = qRound(width *scale);
 	int scaledheight = qRound(height*scale);
 	int x = event->globalPosition().x()-scaledwidth *anchor.x();
