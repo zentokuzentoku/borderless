@@ -339,6 +339,9 @@ void MainWindow::mousePressEvent(QMouseEvent* event) {
 void MainWindow::mouseReleaseEvent(QMouseEvent* event) {
 	if((event->globalPosition().toPoint()-pressposglobal).manhattanLength() > 1) {
 		event->accept();
+	} else if(event->button() == Qt::MiddleButton) {
+		QuitApp();
+		event->accept();
 	} else if(stock) {
 		OpenFile();
 		event->accept();
