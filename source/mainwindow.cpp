@@ -341,6 +341,16 @@ void MainWindow::ShowContextMenu(const QPoint &pos) {
 }
 
 void MainWindow::mousePressEvent(QMouseEvent* event) {
+	// side buttons: back = previous image, forward = next image
+	if(event->button() == Qt::BackButton) {
+		PrevFile();
+		event->accept();
+		return;
+	} else if(event->button() == Qt::ForwardButton) {
+		NextFile();
+		event->accept();
+		return;
+	}
 	// left and right button held together: quit, like Esc
 	if((event->buttons() & Qt::LeftButton) && (event->buttons() & Qt::RightButton)) {
 		QuitApp();
@@ -352,6 +362,10 @@ void MainWindow::mousePressEvent(QMouseEvent* event) {
 	event->accept();
 }
 void MainWindow::mouseReleaseEvent(QMouseEvent* event) {
+	if(event->button() == Qt::BackButton || event->button() == Qt::ForwardButton) {
+		event->accept();
+		return;
+	}
 	if((event->globalPosition().toPoint()-pressposglobal).manhattanLength() > 1) {
 		event->accept();
 	} else if(event->button() == Qt::MiddleButton) {
