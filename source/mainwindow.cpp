@@ -377,6 +377,10 @@ void MainWindow::mouseReleaseEvent(QMouseEvent* event) {
 	}
 }
 void MainWindow::mouseMoveEvent(QMouseEvent* event) {
+	if(!(event->buttons() & Qt::LeftButton)) { // only the left button drags the window
+		event->accept();
+		return;
+	}
 	move(event->globalPosition().x()-presspos.x(),event->globalPosition().y()-presspos.y());
 	event->accept();
 }
