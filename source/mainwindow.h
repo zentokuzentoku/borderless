@@ -29,6 +29,7 @@ private slots:
 	void ChangeInterpolation();
 	void AlwaysOnTop();
 	void QuitApp();
+	void DeleteFile();
 	void VideoFrameChanged(const QVideoFrame& frame);
 
 protected:
