@@ -81,6 +81,8 @@ MainWindow::MainWindow(QWidget *parent, QString path) : QMainWindow(parent), ui(
 	connect(copyshortcut ,SIGNAL(activated()),this,SLOT(CopyFile()));
 	connect(pasteshortcut,SIGNAL(activated()),this,SLOT(PasteFile()));
 	connect(escshortcut  ,SIGNAL(activated()),this,SLOT(QuitApp()));
+	QShortcut *deleteshortcut = new QShortcut(Qt::Key_Delete,this);
+	connect(deleteshortcut,SIGNAL(activated()),this,SLOT(DeleteFile()));
 
 	openfile        = new QAction(tr("Open"            ),this);
 	nextfile        = new QAction(tr("Next"            ),this);
@@ -482,6 +484,28 @@ void MainWindow::AlwaysOnTop() {
 	else
 		setWindowFlags((windowFlags()^(Qt::WindowStaysOnTopHint|Qt::X11BypassWindowManagerHint))|Qt::FramelessWindowHint|Qt::NoDropShadowWindowHint);
 	show();
+}
+void MainWindow::DeleteFile() {
+	if(stock || currentpath.isEmpty() || !QFile::exists(currentpath)) return;
+	QString target = currentpath;
+	bool hasnext = !nextpath.isEmpty();
+
+	// let go of the file so Windows allows it to be removed
+	stopVideo();
+	if(QMovie* movie = ui->canvas->movie()) {
+		movie->stop();
+		ui->canvas->clear();
+		delete movie;
+	}
+
+	// moves it to the Recycle Bin / trash, so it can be restored
+	if(!QFile::moveToTrash(target)) {
+		LoadImage(target); // couldn't delete: show the image again
+		return;
+	}
+
+	if(hasnext) NextFile();
+	else LoadImage("");
 }
 void MainWindow::QuitApp() {
 	QCoreApplication::exit();
