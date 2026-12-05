@@ -339,6 +339,12 @@ void MainWindow::ShowContextMenu(const QPoint &pos) {
 }
 
 void MainWindow::mousePressEvent(QMouseEvent* event) {
+	// left and right button held together: quit, like Esc
+	if((event->buttons() & Qt::LeftButton) && (event->buttons() & Qt::RightButton)) {
+		QuitApp();
+		event->accept();
+		return;
+	}
 	pressposglobal = event->globalPosition().toPoint();
 	presspos = pressposglobal-geometry().topLeft();
 	event->accept();
